@@ -1,0 +1,85 @@
+@model TutorizadosMontecastelo.Models.Alumno
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Alumno</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        @* multipart/form-data envía el archivo como IFormFile foto en el POST. *@
+        <form asp-action="Edit" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group">
+                <label asp-for="Nombre" class="control-label"></label>
+                <input asp-for="Nombre" class="form-control" />
+                <span asp-validation-for="Nombre" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Apellido" class="control-label"></label>
+                <input asp-for="Apellido" class="form-control" />
+                <span asp-validation-for="Apellido" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Apellido2" class="control-label"></label>
+                <input asp-for="Apellido2" class="form-control" />
+                <span asp-validation-for="Apellido2" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Aficciones" class="control-label"></label>
+                <input asp-for="Aficciones" class="form-control" />
+                <span asp-validation-for="Aficciones" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Direccion" class="control-label"></label>
+                <input asp-for="Direccion" class="form-control" />
+                <span asp-validation-for="Direccion" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Observaciones" class="control-label"></label>
+                <input asp-for="Observaciones" class="form-control" />
+                <span asp-validation-for="Observaciones" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ObservacionesInternas" class="control-label"></label>
+                <input asp-for="ObservacionesInternas" class="form-control" />
+                <span asp-validation-for="ObservacionesInternas" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FechaNacimiento" class="control-label"></label>
+                <input asp-for="FechaNacimiento" class="form-control" />
+                <span asp-validation-for="FechaNacimiento" class="text-danger"></span>
+            </div>
+               <div class="form-group">
+                <label asp-for="ProfesorId" class="control-label">Profesor</label>
+                <select asp-for="ProfesorId" class="form-control" asp-items="@(new Microsoft.AspNetCore.Mvc.Rendering.SelectList(ViewBag.Profesores, "Id", "NombreCompleto"))"><option value="">Sin asignar</option></select>
+                <span asp-validation-for="ProfesorId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FotoContenido" class="control-label"></label>
+                @* El modelo prepara el data URI; al no elegir archivo nuevo, el manager conserva la foto. *@
+                @{ var fotoDataUri = Model.ObtenerFotoDataUri(); }
+                @if (fotoDataUri != null) { <img src="@fotoDataUri" alt="Fotografía del alumno" style="max-width:150px" /> }
+                @* El name "foto" enlaza con IFormFile foto; el servidor obtiene de ahí
+                   los bytes y el MIME, por eso el formulario no envía el MIME manualmente. *@
+                <input type="file" name="foto" class="form-control" accept="image/jpeg,image/png,image/gif,image/webp" />
+                <span asp-validation-for="FotoContenido" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
