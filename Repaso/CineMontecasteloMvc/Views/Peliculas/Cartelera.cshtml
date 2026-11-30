@@ -1,0 +1,37 @@
+@model IEnumerable<CineMontecasteloMvc.Models.Pelicula>
+
+@{
+    ViewData["Title"] = "Cartelera";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<div class="row">
+@foreach (var peli in Model)
+{
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            @if (peli.Foto != null)
+            {
+                <img class="card-img-top" src="@Url.Action("Imagen", "Peliculas", new { id = peli.Id })" alt="@peli.Titulo" />
+            }
+            <div class="card-body">
+                <h5 class="card-title">@peli.Titulo</h5>
+                <p class="card-text">@peli.Descripcion</p>
+                <p><strong>@peli.Precio.ToString("0.00") €</strong></p>
+                <form asp-controller="Cesta" asp-action="Agregar" method="post" class="d-flex">
+                    <input type="hidden" name="peliculaId" value="@peli.Id" />
+                    <input type="number" name="cantidad" class="form-control me-2" value="1" min="1" />
+                    <button type="submit" class="btn btn-primary">Añadir a la cesta</button>
+                </form>
+                @if (peli.Salas != null && peli.Salas.Any())
+                {
+                    <p class="mt-2"><strong>Salas:</strong>
+                        @string.Join(", ", peli.Salas.Select(s => s.Nombre))
+                    </p>
+                }
+            </div>
+        </div>
+    </div>
+}
+</div>

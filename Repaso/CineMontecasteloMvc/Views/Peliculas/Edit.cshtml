@@ -1,0 +1,73 @@
+@model CineMontecasteloMvc.ViewModels.PeliculaEditViewModel
+
+@{
+    ViewData["Title"] = "Editar película";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+
+<form asp-action="Edit" method="post" enctype="multipart/form-data">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label asp-for="Titulo" class="form-label"></label>
+        <input asp-for="Titulo" class="form-control" />
+        <span asp-validation-for="Titulo" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Descripcion" class="form-label"></label>
+        <textarea asp-for="Descripcion" class="form-control"></textarea>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Genero" class="form-label"></label>
+        <input asp-for="Genero" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Anio" class="form-label"></label>
+        <input asp-for="Anio" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Duracion" class="form-label"></label>
+        <input asp-for="Duracion" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Precio" class="form-label"></label>
+        <input asp-for="Precio" class="form-control" type="number" step="0.01" />
+        <span asp-validation-for="Precio" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Foto (dejar vacío para mantener la actual)</label>
+        <input type="file" name="foto" class="form-control" />
+    </div>
+
+    <h4>Salas en las que se proyecta</h4>
+    @if (Model.Salas != null && Model.Salas.Any())
+    {
+        <div class="mb-3">
+            @for (int i = 0; i < Model.Salas.Count; i++)
+            {
+                <div class="form-check">
+                    <input type="hidden" asp-for="Salas[@i].Id" />
+                    <input class="form-check-input" asp-for="Salas[@i].Asignada" />
+                    <label class="form-check-label" asp-for="Salas[@i].Asignada">
+                        @Model.Salas[i].Descripcion
+                    </label>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <p>No hay salas configuradas.</p>
+    }
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">Volver</a>
+</form>
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+}

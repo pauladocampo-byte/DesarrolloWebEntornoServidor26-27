@@ -1,0 +1,43 @@
+@model CineMontecasteloMvc.Models.Pelicula
+
+@{
+    ViewData["Title"] = "Detalles película";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<dl class="row">
+    <dt class="col-sm-2">Título</dt>
+    <dd class="col-sm-10">@Model.Titulo</dd>
+
+    <dt class="col-sm-2">Género</dt>
+    <dd class="col-sm-10">@Model.Genero</dd>
+
+    <dt class="col-sm-2">Año</dt>
+    <dd class="col-sm-10">@Model.Anio</dd>
+
+    <dt class="col-sm-2">Duración</dt>
+    <dd class="col-sm-10">@Model.Duracion min</dd>
+
+    <dt class="col-sm-2">Precio</dt>
+    <dd class="col-sm-10">@Model.Precio.ToString("0.00") €</dd>
+
+    <dt class="col-sm-2">Salas</dt>
+    <dd class="col-sm-10">
+        @if (Model.Salas != null && Model.Salas.Any())
+        {
+            <ul>
+                @foreach (var sala in Model.Salas)
+                {
+                    <li>@sala.Nombre (aforo @sala.Aforo)</li>
+                }
+            </ul>
+        }
+        else
+        {
+            <span>No hay salas asignadas.</span>
+        }
+    </dd>
+</dl>
+
+<a asp-action="Index" class="btn btn-secondary">Volver</a>

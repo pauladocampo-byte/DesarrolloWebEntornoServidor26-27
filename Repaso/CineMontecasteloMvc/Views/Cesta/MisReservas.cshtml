@@ -1,0 +1,9 @@
+@model IEnumerable<Reserva>
+<h2>Mis reservas</h2>
+@foreach (var reserva in Model)
+{
+    <section class="mb-3">
+        <h4>Reserva #@reserva.Id — @reserva.Fecha.ToLocalTime() — @reserva.Total.ToString("C")</h4>
+        <ul>@foreach (var detalle in reserva.Detalles) { <li>@detalle.Pelicula?.Titulo — @detalle.Cantidad × @detalle.PrecioUnitario.ToString("C")</li> }</ul>
+    </section>
+}

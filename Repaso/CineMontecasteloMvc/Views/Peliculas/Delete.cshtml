@@ -1,0 +1,19 @@
+@model CineMontecasteloMvc.Models.Pelicula
+
+@{
+    ViewData["Title"] = "Eliminar película";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<h4>¿Seguro que quieres eliminar esta película?</h4>
+
+<div>
+    <strong>@Model.Titulo</strong> (@Model.Anio)
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
