@@ -38,7 +38,49 @@ namespace CineMontecasteloMvc.Data
 
             modelBuilder.Entity<Usuario>().HasIndex(u => u.NombreUsuario).IsUnique();
 
-           
+            modelBuilder.Entity<Pelicula>().HasData(
+                new Pelicula
+                {
+                    Id = 1,
+                    Titulo = "Pelicula 1",
+                    Descripcion = "Descripcion de la pelicula 1",
+                    Genero = "Accion",
+                    Anio = 2023,
+                    Duracion = 120,
+                    Precio = 10.00m
+                },
+                new Pelicula
+                {
+                    Id=2,
+                    Titulo = "Pelicula 2",
+                    Descripcion = "Descripcion de la pelicula 2",
+                    Genero = "Comedia",
+                    Anio = 2022,
+                    Duracion = 90,
+                    Precio = 8.00m
+                });
+            modelBuilder.Entity<Sala>().HasData(
+                new Sala
+                {
+                    Id = 1,
+                    Nombre = "Sala 1",
+                    Aforo = 100,
+                    PeliculaId = 1
+                },
+                new Sala
+                {
+                    Id = 2,
+                    Nombre = "Sala 2",
+                    Aforo = 80,
+                    PeliculaId = 2
+                },
+                new Sala
+                {
+                    Id= 3,
+                    Nombre = "Sala 3",
+                    Aforo = 120,
+                    PeliculaId= null
+                });
         }
     }
 }

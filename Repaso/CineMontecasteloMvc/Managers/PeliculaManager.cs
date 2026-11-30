@@ -82,5 +82,53 @@ namespace CineMontecasteloMvc.Managers
 
             return (pelicula.Foto, pelicula.FotoMimeType);
         }
+
+       public void Update(PeliculaEditViewModel model, IFormFile? foto)
+        {
+            var pelicula = _context.Peliculas
+                            .Include(p => p.Salas)
+                            // .Where(p=>p.Id== model.Id)
+                            .FirstOrDefault(p => p.Id == model.Id);
+
+            if (pelicula is null)
+                throw new InvalidOperationException($"No se encontró la película con Id {model.Id}");
+
+            pelicula.Titulo = model.Titulo;
+            pelicula.Descripcion = model.Descripcion;
+            pelicula.Genero = model.Genero;
+            pelicula.Anio = model.Anio;
+            pelicula.Duracion = model.Duracion;
+            pelicula.Precio = model.Precio;
+
+            if(foto != null && foto.Length > 0)
+            {
+                using var ms = new MemoryStream();
+                foto.CopyTo(ms);
+                pelicula.Foto = ms.ToArray();
+                pelicula.FotoMimeType = foto.ContentType;
+            }
+
+            var salasSeleccionadas = model.Salas.Where(s=> s.Asignada).Select(s => s.Id).ToList();
+
+            var todasLasSalas = _context.Salas.ToList();
+
+            foreach (var sala in todasLasSalas)
+            {
+                if (salasSeleccionadas.Contains(sala.Id))
+                { 
+                    sala.PeliculaId = pelicula.Id;
+
+                }
+                else
+                {
+                    if (sala.PeliculaId == pelicula.Id)
+                    {
+                        sala.PeliculaId = null;
+                    }
+                }
+
+            }
+            _context.SaveChanges();
+        }
     }
 }

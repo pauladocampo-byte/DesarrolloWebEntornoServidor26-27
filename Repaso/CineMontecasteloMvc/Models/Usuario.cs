@@ -14,5 +14,7 @@ namespace CineMontecasteloMvc.Models
         public string PasswordHash { get; set; } = string.Empty;
         [Required, StringLength(30)]
         public string Rol { get; set; } = "Usuario";
+
+        //public List<Reserva> Reservas = new List<Reserva>();
     }
 }
